@@ -591,6 +591,189 @@
       max-width: 840px;
     }
 
+    .collab-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+    }
+
+    .collab-btn {
+      min-height: 30px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--cream);
+      padding: 0 10px;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gray);
+      cursor: pointer;
+    }
+
+    .collab-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .collab-count {
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+
+    .collab-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      width: min(420px, calc(100vw - 36px));
+      max-height: min(680px, calc(100vh - 36px));
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--cream) 94%, var(--white));
+      box-shadow: 0 24px 70px -28px rgba(21, 19, 15, .42);
+      overflow: hidden;
+      display: none;
+    }
+
+    .collab-dock.is-open { display: grid; }
+
+    .collab-dock__head {
+      padding: 16px;
+      background: var(--charcoal);
+      color: var(--cream);
+      display: grid;
+      gap: 7px;
+    }
+
+    .collab-dock__head-row {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .collab-dock__head h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+    }
+
+    .collab-close {
+      width: 32px;
+      height: 32px;
+      border: 1px solid color-mix(in srgb, var(--cream) 42%, transparent);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .collab-dock__body {
+      padding: 14px;
+      overflow: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .collab-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .collab-tab {
+      min-height: 38px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--white);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gray);
+      cursor: pointer;
+    }
+
+    .collab-tab.is-active {
+      background: var(--green-deep);
+      border-color: var(--green-deep);
+      color: var(--cream);
+    }
+
+    .collab-form {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .collab-form input,
+    .collab-form textarea,
+    .collab-form select {
+      width: 100%;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--cream);
+      padding: 10px;
+      color: var(--ink);
+    }
+
+    .collab-form textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .collab-feed {
+      display: grid;
+      gap: 8px;
+    }
+
+    .collab-entry {
+      padding: 10px;
+      border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: grid;
+      gap: 5px;
+    }
+
+    .collab-entry strong {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .collab-entry p {
+      margin: 0;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .collab-empty {
+      padding: 12px;
+      border: 1px dashed var(--rule);
+      border-radius: var(--radius);
+      color: var(--gray);
+      font-size: 13px;
+      background: color-mix(in srgb, var(--paper-alt) 58%, var(--white));
+    }
+
+    tr .collab-tools {
+      margin-top: 8px;
+      border-top: 0;
+      padding-top: 0;
+    }
+
     @media (max-width: 1120px) {
       .app { grid-template-columns: 1fr; }
       .sidebar {
@@ -613,6 +796,13 @@
       .photo-grid img { height: 150px; }
       .photo-grid img:last-child { display: none; }
       .metric-grid { grid-template-columns: 1fr; }
+      .collab-dock {
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        max-height: 82vh;
+        border-radius: 16px 16px 0 0;
+      }
     }
   </style>
 </head>
@@ -978,5 +1168,191 @@
       <p class="footer-note">Poster/flyer placeholder: once the Cornwall Music Bowl flyer is available, this mockup should add an event asset preview, cropped Instagram story/post versions, and a checklist showing where the flyer has been used.</p>
     </main>
   </div>
+
+  <aside class="collab-dock" id="collabDock" aria-label="Tasks and comments panel">
+    <div class="collab-dock__head">
+      <div class="collab-dock__head-row">
+        <div>
+          <p class="small-meta" style="color: #ccc4b5;">Collaborate on</p>
+          <h3 id="collabTitle">Dashboard item</h3>
+        </div>
+        <button class="collab-close" type="button" aria-label="Close collaboration panel" data-close-collab>×</button>
+      </div>
+      <p id="collabContext" style="margin: 0; color: #ccc4b5; font-size: 13px;">Add tasks, decisions, questions, and comments here.</p>
+    </div>
+    <div class="collab-dock__body">
+      <div class="collab-tabs" role="tablist" aria-label="Choose entry type">
+        <button class="collab-tab is-active" type="button" data-mode="task">Task</button>
+        <button class="collab-tab" type="button" data-mode="comment">Comment</button>
+      </div>
+      <form class="collab-form" id="collabForm">
+        <input id="collabInput" type="text" placeholder="What needs to happen?">
+        <textarea id="collabNote" placeholder="Add details, links, questions, vendor info, caption notes, or approval comments."></textarea>
+        <select id="collabOwner" aria-label="Owner">
+          <option>Brand editor</option>
+          <option>Events editor</option>
+          <option>Operations editor</option>
+          <option>Needs owner</option>
+        </select>
+        <button class="button dark" type="submit">Add to this item</button>
+      </form>
+      <div>
+        <p class="label">Thread</p>
+        <div class="collab-feed" id="collabFeed"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const STORE_KEY = "cornwallHiddenValleyCollab";
+    const state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    let activeKey = "dashboard-overview";
+    let activeMode = "task";
+
+    const dock = document.querySelector("#collabDock");
+    const titleEl = document.querySelector("#collabTitle");
+    const contextEl = document.querySelector("#collabContext");
+    const feedEl = document.querySelector("#collabFeed");
+    const form = document.querySelector("#collabForm");
+    const input = document.querySelector("#collabInput");
+    const note = document.querySelector("#collabNote");
+    const owner = document.querySelector("#collabOwner");
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function itemTitle(el) {
+      const title = el.querySelector("h3, strong, .section-title, td strong");
+      return title ? title.textContent.trim() : "Dashboard item";
+    }
+
+    function itemContext(el) {
+      const text = el.textContent.replace(/\s+/g, " ").trim();
+      return text.length > 150 ? `${text.slice(0, 150)}...` : text;
+    }
+
+    function slug(text, index) {
+      return `${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50)}-${index}`;
+    }
+
+    function entriesFor(key) {
+      if (!state[key]) state[key] = [];
+      return state[key];
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function renderFeed() {
+      const entries = entriesFor(activeKey);
+      if (!entries.length) {
+        feedEl.innerHTML = '<div class="collab-empty">No tasks or comments yet. Add the first next step, question, approval note, or research detail.</div>';
+        return;
+      }
+
+      feedEl.innerHTML = entries.map(entry => `
+        <div class="collab-entry">
+          <span class="tag ${entry.type === "task" ? "green" : ""}">${entry.type}</span>
+          <strong>${escapeHtml(entry.title)}</strong>
+          ${entry.note ? `<p>${escapeHtml(entry.note)}</p>` : ""}
+          <div class="small-meta">${escapeHtml(entry.owner)} / ${escapeHtml(entry.date)}</div>
+        </div>
+      `).join("");
+    }
+
+    function updateCounts() {
+      document.querySelectorAll("[data-collab-key]").forEach(el => {
+        const key = el.dataset.collabKey;
+        const entries = entriesFor(key);
+        const taskCount = entries.filter(entry => entry.type === "task").length;
+        const commentCount = entries.filter(entry => entry.type === "comment").length;
+        el.querySelectorAll("[data-collab-count='task']").forEach(count => count.textContent = taskCount);
+        el.querySelectorAll("[data-collab-count='comment']").forEach(count => count.textContent = commentCount);
+      });
+    }
+
+    function openDock(el, mode) {
+      activeKey = el.dataset.collabKey;
+      activeMode = mode;
+      titleEl.textContent = itemTitle(el);
+      contextEl.textContent = itemContext(el);
+      input.placeholder = mode === "task" ? "What needs to happen?" : "What is the comment?";
+      document.querySelectorAll(".collab-tab").forEach(tab => {
+        tab.classList.toggle("is-active", tab.dataset.mode === mode);
+      });
+      dock.classList.add("is-open");
+      renderFeed();
+      input.focus();
+    }
+
+    function addTools(el, index) {
+      if (el.dataset.collabKey) return;
+      el.dataset.collabKey = slug(itemTitle(el), index);
+      const tools = document.createElement("div");
+      tools.className = "collab-tools";
+      tools.innerHTML = `
+        <button class="collab-btn" type="button" data-open-task>Task <span class="collab-count" data-collab-count="task">0</span></button>
+        <button class="collab-btn" type="button" data-open-comment>Comment <span class="collab-count" data-collab-count="comment">0</span></button>
+      `;
+      const mount = el.tagName === "TR" ? el.lastElementChild : el;
+      mount.appendChild(tools);
+      tools.querySelector("[data-open-task]").addEventListener("click", () => openDock(el, "task"));
+      tools.querySelector("[data-open-comment]").addEventListener("click", () => openDock(el, "comment"));
+    }
+
+    document.querySelectorAll(".card, .idea, .event-chip, .task, tbody tr, .day").forEach(addTools);
+
+    document.querySelectorAll(".actions .button").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        activeKey = `global-action-${index}`;
+        titleEl.textContent = button.textContent.trim();
+        contextEl.textContent = "Use this for a quick shared task, idea, event note, or comment that is not attached to a specific card yet.";
+        dock.classList.add("is-open");
+        renderFeed();
+        input.focus();
+      });
+    });
+
+    document.querySelectorAll(".collab-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeMode = tab.dataset.mode;
+        document.querySelectorAll(".collab-tab").forEach(item => item.classList.toggle("is-active", item === tab));
+        input.placeholder = activeMode === "task" ? "What needs to happen?" : "What is the comment?";
+      });
+    });
+
+    document.querySelector("[data-close-collab]").addEventListener("click", () => dock.classList.remove("is-open"));
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const title = input.value.trim();
+      const body = note.value.trim();
+      if (!title && !body) return;
+
+      entriesFor(activeKey).unshift({
+        type: activeMode,
+        title: title || (activeMode === "task" ? "Untitled task" : "Untitled comment"),
+        note: body,
+        owner: owner.value,
+        date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" })
+      });
+
+      input.value = "";
+      note.value = "";
+      saveState();
+      renderFeed();
+      updateCounts();
+    });
+
+    updateCounts();
+  </script>
 </body>
 </html>
