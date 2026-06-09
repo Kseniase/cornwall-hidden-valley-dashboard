@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cornwall + Hidden Valley Market Admin Dashboard Mockup</title>
+  <style>
+    :root {
+      --paper: #f2f5f0;
+      --paper-alt: #e8ece5;
+      --cream: #f7faf5;
+      --ink: #15130f;
+      --charcoal: #171612;
+      --gray: #666156;
+      --rule: #ccc4b5;
+      --green-deep: #17362f;
+      --green-mid: #205648;
+      --green-light: #6a8f81;
+      --terra: #b55a31;
+      --gold: #ae9355;
+      --white: #ffffff;
+      --shadow: 0 18px 42px -24px rgba(21, 19, 15, .24);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.45;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    a { color: inherit; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      border-right: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+      background: color-mix(in srgb, var(--paper) 76%, var(--white) 24%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+    }
+
+    .brand-lockup {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .brand-marks {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .mark.hv {
+      color: var(--green-deep);
+      border-color: color-mix(in srgb, var(--green-light) 50%, var(--rule));
+    }
+
+    .brand-lockup h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow,
+    .label,
+    .nav a,
+    .tag,
+    .button,
+    .small-meta,
+    .table th {
+      font-size: 12px;
+      line-height: 1.15;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow, .label, .small-meta, .table th { color: var(--gray); }
+
+    .nav {
+      display: grid;
+      align-content: start;
+      gap: 6px;
+    }
+
+    .nav a {
+      min-height: 42px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--gray);
+      font-weight: 700;
+    }
+
+    .nav a.active {
+      color: var(--cream);
+      background: var(--charcoal);
+    }
+
+    .nav a:not(.active):hover {
+      border-color: var(--rule);
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .sidebar-card {
+      padding: 14px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      gap: 10px;
+    }
+
+    .avatar-row { display: flex; align-items: center; gap: 8px; }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-deep);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 22px clamp(18px, 3.5vw, 44px) 44px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+      margin-bottom: 24px;
+    }
+
+    .search {
+      width: min(440px, 100%);
+      min-height: 44px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--cream);
+      padding: 0 18px;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+    .button {
+      min-height: 42px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: transparent;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button.dark {
+      color: var(--cream);
+      background: var(--charcoal);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy {
+      min-height: 330px;
+      display: grid;
+      align-content: space-between;
+      gap: 28px;
+      padding: clamp(24px, 4vw, 44px) 0 26px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero h2 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(46px, 7vw, 92px);
+      line-height: .95;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--gray);
+      font-size: 17px;
+    }
+
+    .hero-panel {
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: 190px 1fr;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: var(--paper-alt);
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .hero-panel-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 84px;
+      padding: 12px;
+      border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: grid;
+      align-content: space-between;
+      gap: 8px;
+    }
+
+    .metric strong {
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+
+    .section {
+      margin-top: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1;
+      letter-spacing: -.03em;
+      text-transform: uppercase;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--cream) 86%, var(--white) 14%);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card.pad { padding: 16px; }
+
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+    }
+
+    .card p { margin: 0; color: var(--gray); }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stack { display: grid; gap: 12px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--gray);
+      background: var(--white);
+      font-weight: 700;
+    }
+
+    .tag.green {
+      color: var(--green-deep);
+      border-color: color-mix(in srgb, var(--green-light) 54%, var(--rule));
+      background: color-mix(in srgb, var(--paper-alt) 72%, var(--white));
+    }
+
+    .tag.terra {
+      color: var(--terra);
+      border-color: color-mix(in srgb, var(--terra) 50%, var(--rule));
+    }
+
+    .tag.dark {
+      color: var(--cream);
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+    }
+
+    .location-card {
+      overflow: hidden;
+    }
+
+    .location-top {
+      padding: 16px;
+      min-height: 154px;
+      display: grid;
+      align-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(23, 54, 47, .08), transparent 45%),
+        var(--cream);
+    }
+
+    .location-top.hv {
+      background:
+        linear-gradient(135deg, rgba(174, 147, 85, .16), transparent 45%),
+        var(--cream);
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--paper-alt);
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      background: var(--green-mid);
+    }
+
+    .tasks {
+      display: grid;
+      border-top: 1px solid var(--rule);
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      padding: 12px 16px;
+      border-bottom: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      min-width: 0;
+    }
+
+    .box {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: var(--white);
+    }
+
+    .box.done {
+      background: var(--green-deep);
+      box-shadow: inset 0 0 0 3px var(--white);
+    }
+
+    .task strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .task span { color: var(--gray); font-size: 13px; }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(140px, 1fr));
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+
+    .day {
+      min-height: 264px;
+      padding: 12px;
+      border-right: 1px solid var(--rule);
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .day:last-child { border-right: 0; }
+
+    .day-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+    }
+
+    .day-title strong {
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .event-chip {
+      padding: 9px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: grid;
+      gap: 3px;
+    }
+
+    .event-chip strong { font-size: 13px; line-height: 1.15; }
+    .event-chip span { color: var(--gray); font-size: 12px; }
+    .event-chip.music { border-color: color-mix(in srgb, var(--terra) 55%, var(--rule)); }
+    .event-chip.social { border-color: color-mix(in srgb, var(--green-light) 58%, var(--rule)); }
+
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(190px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .lane {
+      min-height: 320px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--cream);
+      padding: 12px;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .idea {
+      padding: 12px;
+      border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: grid;
+      gap: 8px;
+    }
+
+    .idea strong {
+      font-size: 15px;
+      line-height: 1.15;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+
+    .table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+      vertical-align: top;
+    }
+
+    .table td { font-size: 14px; }
+    .table tr:last-child td { border-bottom: 0; }
+
+    .admin-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 2px solid var(--ink);
+      color: var(--gray);
+      max-width: 840px;
+    }
+
+    @media (max-width: 1120px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        grid-template-rows: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar, .section-head { align-items: stretch; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      .nav { grid-template-columns: 1fr 1fr; }
+      .hero-panel { grid-template-rows: auto 1fr; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+      .photo-grid img { height: 150px; }
+      .photo-grid img:last-child { display: none; }
+      .metric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Dashboard navigation">
+      <div class="brand-lockup">
+        <div class="brand-marks">
+          <div class="mark">CM</div>
+          <div class="mark hv">HV</div>
+        </div>
+        <div>
+          <p class="eyebrow">Admin dashboard mockup</p>
+          <h1>Cornwall Market + Hidden Valley Market</h1>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="active" href="#overview">Overview <span>01</span></a>
+        <a href="#calendar">Calendar <span>02</span></a>
+        <a href="#content">Content <span>03</span></a>
+        <a href="#ideas">Ideas <span>04</span></a>
+        <a href="#grocery">Groceries <span>05</span></a>
+        <a href="#access">Access <span>06</span></a>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="label">Today focus</p>
+        <div class="avatar-row">
+          <span class="avatar">ED</span>
+          <div>
+            <strong>Editor view</strong>
+            <div class="small-meta">All locations</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">Search tasks, event notes, grocery vendors, captions</div>
+        <div class="actions">
+          <button class="button">Add idea</button>
+          <button class="button">Schedule post</button>
+          <button class="button dark">Create event</button>
+        </div>
+      </header>
+
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <div>
+            <p class="eyebrow">Open every day / Cornwall Bridge + Washington Depot</p>
+            <h2>One calm place to plan the week.</h2>
+          </div>
+          <p>Built for two markets, separate Instagram accounts, shared standards, and the summer launch of Cornwall Music Bowl. The dashboard keeps content, groceries, events, seasonal kiosk ideas, and admin work in one practical view.</p>
+        </div>
+
+        <div class="hero-panel">
+          <div class="photo-grid">
+            <img src="https://assets.tina.io/8b6e0c13-a67b-4a89-8790-7b2d9965025e/cornwall-storefront.jpg" alt="Cornwall Market storefront">
+            <img src="https://assets.tina.io/8b6e0c13-a67b-4a89-8790-7b2d9965025e/events/oyster-night.jpg" alt="Oyster night">
+            <img src="https://assets.tina.io/8b6e0c13-a67b-4a89-8790-7b2d9965025e/events/live-music-bowl.jpg" alt="Live music event">
+          </div>
+          <div class="hero-panel-body">
+            <div class="card-row">
+              <div>
+                <p class="label">Weekly health</p>
+                <h3>June operating rhythm</h3>
+              </div>
+              <span class="tag green">On track</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="small-meta">Posts planned</span><strong>12</strong></div>
+              <div class="metric"><span class="small-meta">Event tasks</span><strong>18</strong></div>
+              <div class="metric"><span class="small-meta">Ideas active</span><strong>9</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Location command center</p>
+            <h2 class="section-title">Markets</h2>
+          </div>
+          <span class="tag">Shared standards, separate execution</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card location-card">
+            <div class="location-top">
+              <div class="card-row">
+                <div>
+                  <p class="label">Big sister location</p>
+                  <h3>Cornwall Market</h3>
+                </div>
+                <span class="tag dark">Hub</span>
+              </div>
+              <div class="stack">
+                <p>Groceries, baked goods, prepared items, frozen food, Cornwall Music Bowl, oysters, beer, wine, coffee.</p>
+                <div class="progress"><span style="--value: 78%"></span></div>
+              </div>
+            </div>
+            <div class="tasks">
+              <div class="task"><span class="box done"></span><div><strong>Confirm weekend grocery features</strong><span>Choose 3 hero items for both stores.</span></div><span class="tag green">Today</span></div>
+              <div class="task"><span class="box"></span><div><strong>Music Bowl vendor checklist</strong><span>Oysters, ice, signage, trash, payment flow.</span></div><span class="tag terra">Event</span></div>
+              <div class="task"><span class="box"></span><div><strong>Frozen case rotation</strong><span>Photograph top sellers and low-stock gaps.</span></div><span class="tag">Ops</span></div>
+            </div>
+          </article>
+
+          <article class="card location-card">
+            <div class="location-top hv">
+              <div class="card-row">
+                <div>
+                  <p class="label">Sister location</p>
+                  <h3>Hidden Valley Market</h3>
+                </div>
+                <span class="tag green">Local lane</span>
+              </div>
+              <div class="stack">
+                <p>Washington Depot groceries, coffee, grab-and-go, store updates, local community posts, shared brand system.</p>
+                <div class="progress"><span style="--value: 64%"></span></div>
+              </div>
+            </div>
+            <div class="tasks">
+              <div class="task"><span class="box"></span><div><strong>Match Instagram bio format</strong><span>Hours, location, order/contact link, tone.</span></div><span class="tag green">Brand</span></div>
+              <div class="task"><span class="box done"></span><div><strong>Daily shelves photo</strong><span>Use the same crop style as Cornwall.</span></div><span class="tag">Done</span></div>
+              <div class="task"><span class="box"></span><div><strong>Cross-post Cornwall features</strong><span>Rewrite captions for Hidden Valley voice.</span></div><span class="tag">Social</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="calendar">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Time organizer</p>
+            <h2 class="section-title">Weekly calendar</h2>
+          </div>
+          <span class="tag green">Plan before posting</span>
+        </div>
+
+        <div class="calendar">
+          <div class="day">
+            <div class="day-title"><strong>Mon</strong><span class="small-meta">Admin</span></div>
+            <div class="event-chip"><strong>Weekly planning</strong><span>Priorities, staffing notes, grocery push.</span></div>
+            <div class="event-chip social"><strong>Caption batch</strong><span>Draft 4 posts for both accounts.</span></div>
+          </div>
+          <div class="day">
+            <div class="day-title"><strong>Tue</strong><span class="small-meta">Content</span></div>
+            <div class="event-chip social"><strong>Photo list</strong><span>Baked goods, frozen case, new groceries.</span></div>
+            <div class="event-chip"><strong>Vendor follow-up</strong><span>Seasonal kiosk research.</span></div>
+          </div>
+          <div class="day">
+            <div class="day-title"><strong>Wed</strong><span class="small-meta">Groceries</span></div>
+            <div class="event-chip"><strong>Both stores stock notes</strong><span>What moves, what needs a sign.</span></div>
+          </div>
+          <div class="day">
+            <div class="day-title"><strong>Thu</strong><span class="small-meta">Events</span></div>
+            <div class="event-chip music"><strong>Music Bowl run-of-show</strong><span>Band, oysters, weather, staffing.</span></div>
+            <div class="event-chip social"><strong>Weekend posts ready</strong><span>Approve captions by 3 PM.</span></div>
+          </div>
+          <div class="day">
+            <div class="day-title"><strong>Fri</strong><span class="small-meta">Publish</span></div>
+            <div class="event-chip social"><strong>Weekend reel</strong><span>Cornwall + Hidden Valley aligned.</span></div>
+            <div class="event-chip"><strong>In-store sign check</strong><span>Events, oysters, specials.</span></div>
+          </div>
+          <div class="day">
+            <div class="day-title"><strong>Sat</strong><span class="small-meta">Market</span></div>
+            <div class="event-chip music"><strong>Live updates</strong><span>Stories during event/service.</span></div>
+          </div>
+          <div class="day">
+            <div class="day-title"><strong>Sun</strong><span class="small-meta">Review</span></div>
+            <div class="event-chip"><strong>Weekly recap</strong><span>What worked, next week ideas.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="content">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Consistency system</p>
+            <h2 class="section-title">Instagram + website content</h2>
+          </div>
+          <span class="tag">Two accounts, one standard</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="card pad stack">
+            <div class="card-row">
+              <h3>Content pillars</h3>
+              <span class="tag green">Weekly</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Groceries</span>
+              <span class="tag">Baked goods</span>
+              <span class="tag">Frozen food</span>
+              <span class="tag">Events</span>
+              <span class="tag">Community</span>
+              <span class="tag">Seasonal kiosk</span>
+            </div>
+            <p>Each post gets location, account, asset, caption, approval status, publish date, and whether it should cross-post.</p>
+          </article>
+
+          <article class="card pad stack">
+            <div class="card-row">
+              <h3>Brand checklist</h3>
+              <span class="tag">Before publish</span>
+            </div>
+            <div class="tasks">
+              <div class="task"><span class="box done"></span><div><strong>Same crop language</strong><span>Clean light, direct product, no clutter.</span></div><span></span></div>
+              <div class="task"><span class="box"></span><div><strong>Caption tone</strong><span>Warm, useful, not too salesy.</span></div><span></span></div>
+              <div class="task"><span class="box"></span><div><strong>Shared hashtags</strong><span>Core set plus location-specific tags.</span></div><span></span></div>
+            </div>
+          </article>
+
+          <article class="card pad stack">
+            <div class="card-row">
+              <h3>Website updates</h3>
+              <span class="tag terra">Needs owner</span>
+            </div>
+            <p>Unified website should pull from the same admin source: hours, events, Instagram links, grocery highlights, and location-specific pages.</p>
+            <div class="tag-row">
+              <span class="tag">Hours</span>
+              <span class="tag">Events</span>
+              <span class="tag">Menus</span>
+              <span class="tag">Announcements</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="ideas">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Idea parking lot with next steps</p>
+            <h2 class="section-title">Ideas + seasonal kiosk</h2>
+          </div>
+          <button class="button dark">Add research card</button>
+        </div>
+
+        <div class="kanban">
+          <div class="lane">
+            <div class="lane-head"><strong>Inbox</strong><span class="tag">3</span></div>
+            <div class="idea"><strong>Ice cream machine research</strong><p>Compare rental vs purchase, cleaning needs, counter footprint, power, supplier support.</p><span class="tag terra">Seasonal kiosk</span></div>
+            <div class="idea"><strong>Local berry weekend</strong><p>Pair grocery display, baked goods, and a simple reel.</p><span class="tag">Groceries</span></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head"><strong>Researching</strong><span class="tag">2</span></div>
+            <div class="idea"><strong>Oyster night flow</strong><p>Line placement, signage, compost/trash, weather backup, live story moments.</p><span class="tag terra">Music Bowl</span></div>
+            <div class="idea"><strong>Frozen dinner feature</strong><p>Build a weekly “what to take home tonight” format.</p><span class="tag">Frozen</span></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head"><strong>Ready to schedule</strong><span class="tag">2</span></div>
+            <div class="idea"><strong>Shared IG bio refresh</strong><p>Make Cornwall and Hidden Valley accounts feel related but clear.</p><span class="tag green">Brand</span></div>
+            <div class="idea"><strong>Friday grocery shelf tour</strong><p>Repeatable format for both markets.</p><span class="tag green">Social</span></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head"><strong>Done / learnings</strong><span class="tag">2</span></div>
+            <div class="idea"><strong>Event strip style</strong><p>Use direct event photography, uppercase titles, clean date line.</p><span class="tag">Website</span></div>
+            <div class="idea"><strong>Weekly review</strong><p>Sunday recap saves planning time on Monday.</p><span class="tag">Ops</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="grocery">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Grocery-first operations</p>
+            <h2 class="section-title">Groceries + production planning</h2>
+          </div>
+          <span class="tag green">Shared across locations</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>What to track</th>
+                <th>Location</th>
+                <th>Owner</th>
+                <th>Next action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Groceries</strong></td>
+                <td>Seasonal produce, pantry, beer/wine, local vendors, shelf signage.</td>
+                <td>Both</td>
+                <td>Market editor</td>
+                <td>Create weekly grocery feature list by Wednesday.</td>
+              </tr>
+              <tr>
+                <td><strong>Baked goods</strong></td>
+                <td>Daily hero items, production photos, availability notes.</td>
+                <td>Cornwall leads, both sell</td>
+                <td>Content editor</td>
+                <td>Photograph the same 3 angles each week.</td>
+              </tr>
+              <tr>
+                <td><strong>Frozen food</strong></td>
+                <td>Best sellers, low stock, new items, dinner ideas.</td>
+                <td>Both</td>
+                <td>Operations editor</td>
+                <td>Build “take home tonight” content format.</td>
+              </tr>
+              <tr>
+                <td><strong>Seasonal kiosk</strong></td>
+                <td>Ice cream machine, permits, staffing, signage, menu, cleanup.</td>
+                <td>Cornwall first</td>
+                <td>Events editor</td>
+                <td>Research 3 machine options and operating requirements.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="access">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Admin access</p>
+            <h2 class="section-title">Editor roles</h2>
+          </div>
+          <span class="tag">At least three admins</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="card pad stack">
+            <div class="admin-list">
+              <div class="admin"><span class="avatar">BE</span><div><strong>Brand editor</strong><div class="small-meta">Can edit captions, assets, bios, website copy</div></div></div>
+              <div class="admin"><span class="avatar">EE</span><div><strong>Events editor</strong><div class="small-meta">Can edit Music Bowl, oysters, calendar, event checklists</div></div></div>
+              <div class="admin"><span class="avatar">OE</span><div><strong>Operations editor</strong><div class="small-meta">Can edit groceries, frozen food, kiosk research, tasks</div></div></div>
+            </div>
+          </article>
+
+          <article class="card pad stack">
+            <h3>Suggested permissions</h3>
+            <p>Editors can create and edit drafts, assign tasks, upload assets, and schedule posts. Final publishing can require one approval toggle so the system stays consistent without slowing everyone down.</p>
+            <div class="tag-row">
+              <span class="tag green">Draft</span>
+              <span class="tag green">Edit</span>
+              <span class="tag">Schedule</span>
+              <span class="tag terra">Approval required</span>
+            </div>
+          </article>
+
+          <article class="card pad stack">
+            <h3>Views they need</h3>
+            <p>Each editor should see Today, This Week, Waiting on Me, Assigned to Me, and Needs Approval. That is what turns the dashboard from “pretty board” into an actual time organizer.</p>
+            <div class="tag-row">
+              <span class="tag">Today</span>
+              <span class="tag">This week</span>
+              <span class="tag">Waiting</span>
+              <span class="tag">Approved</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <p class="footer-note">Poster/flyer placeholder: once the Cornwall Music Bowl flyer is available, this mockup should add an event asset preview, cropped Instagram story/post versions, and a checklist showing where the flyer has been used.</p>
+    </main>
+  </div>
+</body>
+</html>
